@@ -1,4 +1,6 @@
 import { useLoaderData } from "react-router-dom";
+import { useUser } from "../UserContext";
+import { useEffect } from "react";
 
 export async function statsLoader() {
   const res = await fetch("https://jsonplaceholder.typicode.com/users/1");
@@ -7,7 +9,21 @@ export async function statsLoader() {
 }
 
 export default function Stats() {
-  const user = useLoaderData();
+  const data = useLoaderData();
+  const { user, setUser } = useUser();
+
+   useEffect(() => {
+    if (!user) {
+      setUser({
+        name: data.name,
+        email: data.email,
+      });
+    }
+  }, [data, user, setUser]);
+  
+   if (!user) {
+    return <p>Loading...</p>;
+  }
 
   return (
     <div>

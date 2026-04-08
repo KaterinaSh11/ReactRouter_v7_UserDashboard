@@ -1,8 +1,9 @@
 import { Outlet, Link, useNavigate } from "react-router-dom";
-import { logout } from "../auth";
+import { useAuth } from "../AuthContext";
 
 export default function DashboardLayout() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
     logout();
